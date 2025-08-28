@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Tickets - Problemas de Internet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-ticket-alt"></i> Sistema de Tickets</h1>
+            <p>Gerenciamento de problemas de internet</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Estatísticas -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon open">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="open-tickets">0</h3>
+                        <p>Tickets Abertos</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon closed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="closed-tickets">0</h3>
+                        <p>Tickets Fechados</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-tickets">0</h3>
+                        <p>Total de Tickets</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráficos de Métricas de Negócio -->
+            <div class="metrics-section">
+                <h2><i class="fas fa-chart-pie"></i> Métricas de Negócio</h2>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Tickets por Status</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="tickets-by-status-chart" width="300" height="250"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Tickets por Prioridade</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="tickets-by-priority-chart" width="300" height="250"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Conformidade com SLA</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="sla-compliance-chart" width="300" height="250"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Tempo Médio de Resolução</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="resolution-time-chart" width="300" height="250"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card wide">
+                        <h3>Tendência de Tickets (14 dias)</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="ticket-trend-chart" width="650" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário de novo ticket -->
+            <div class="form-section">
+                <h2><i class="fas fa-plus-circle"></i> Novo Ticket</h2>
+                <form id="ticket-form" class="ticket-form">
+                    <div class="form-group">
+                        <label for="titulo">Título do Problema *</label>
+                        <input type="text" id="titulo" name="titulo" required 
+                               placeholder="Ex: Internet lenta, Sem conexão, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descricao">Descrição Detalhada *</label>
+                        <textarea id="descricao" name="descricao" rows="4" required 
+                                  placeholder="Descreva o problema em detalhes..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prioridade">Prioridade</label>
+                        <select id="prioridade" name="prioridade">
+                            <option value="baixa">Baixa</option>
+                            <option value="media" selected>Média</option>
+                            <option value="alta">Alta</option>
+                            <option value="critica">Crítica</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Criar Ticket
+                    </button>
+                </form>
+            </div>
+
+            <!-- Lista de tickets -->
+            <div class="tickets-section">
+                <h2><i class="fas fa-list"></i> Tickets Recentes</h2>
+                <div class="filters">
+                    <select id="status-filter">
+                        <option value="">Todos</option>
+                        <option value="aberto">Abertos</option>
+                        <option value="fechado">Fechados</option>
+                    </select>
+                    <input type="text" id="search" placeholder="Buscar tickets...">
+                </div>
+                
+                <div id="tickets-list" class="tickets-list">
+                    <!-- Tickets serão carregados aqui -->
+                </div>
+                
+                <div class="pagination">
+                    <button id="prev-page" class="btn-secondary">Anterior</button>
+                    <span id="page-info">Página 1</span>
+                    <button id="next-page" class="btn-secondary">Próxima</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para detalhes do ticket -->
+    <div id="ticket-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Detalhes do Ticket</h2>
+            <div id="ticket-details"></div>
+        </div>
+    </div>
+
+    <!-- Notificações -->
+    <div id="notification" class="notification hidden">
+        <span id="notification-message"></span>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="charts.js"></script>
+</body>
+</html>

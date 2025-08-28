@@ -1,0 +1,42 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# Configurações de alertas (opcional)
+rule_files:
+  - "alert.rules"
+
+# Configurações de scraping
+scrape_configs:
+  # Métricas do próprio Prometheus
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Métricas da aplicação backend
+  - job_name: 'ticket-system-backend'
+    static_configs:
+      - targets: ['backend:3000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  # Métricas do Node.js (se aplicável)
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['backend:3000']
+    metrics_path: '/metrics'
+
+# Configurações de alertas
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Configurações de armazenamento
+remote_write:
+  - url: <http://your-remote-write-endpoint>
+
+remote_read:
+  - url: <http://your-remote-read-endpoint>

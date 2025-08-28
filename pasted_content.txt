@@ -1,0 +1,31 @@
+Projeto
+Objetivo:
+Desenvolver um sistema de tickets para registrar problemas de internet,
+contendo:
+Frontend: Interface simples para abertura e gerenciamento de tickets.
+Backend: API responsável pelo registro dos tickets e exposição de métricas
+de observabilidade.
+Banco de Dados: Armazenar tickets e histórico.
+Integração com API externa: Exemplo - capturar o IP do cliente via ipify).
+Observabilidade e Processos:
+Criar métricas de CPU/Memória e expô-las em um dashboard no Dynatrace.
+Registrar logs no Splunk.**
+Definir quais métricas são relevantes para o negócio (ex.: número de tickets
+abertos/fechados, SLA).
+Simular e apresentar gráficos utilizando ferramentas como mokkup.ai para
+métricas de negócio.
+Explicar a importância do uso de ferramentas como Dynatrace e Splunk e
+como demonstrar valor para outros times.
+Produzir uma documentação simples, incluindo:
+Como testar a API externa;
+Como proceder em caso de falha;
+Como e quando escalar para outros times.
+Avaliação e Forma de Entrega
+Apresentação (máx. 30 minutos por grupo) – deve incluir:
+Dashboards desenvolvidos;
+Explicações sobre as principais decisões técnicas;
+Explicação de métricas escolhidas e uso das ferramentas;
+Repositório no GitHub contendo:
+Código das aplicações (frontend, backend, banco);
+Dockerfile(s);
+Documentação solicitada.
